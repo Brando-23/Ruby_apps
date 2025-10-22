@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-Rspec.describe Post do 
+RSpec.describe Post do 
   it "is valid with title and body" do 
     expect(Post.new(title: "Test1", body: "This is a test1 body")).to be_valid
   end
