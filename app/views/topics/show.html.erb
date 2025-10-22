@@ -1,0 +1,8 @@
+<h1><%= @topic.name %></h1>
+
+<p>
+  <%= link_to "All Posts", topic_posts_path(@topic) %> |
+  <%= link_to "Back to Topics", topics_path %>
+</p>
+<p>
+  <%= link_to "New Post", new_topic_post_path(@topic) %>

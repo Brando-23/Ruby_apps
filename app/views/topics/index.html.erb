@@ -1,0 +1,10 @@
+<h1>All Topics</h1>
+
+<ul>
+  <% @topics.each do |topic| %>
+    <li>
+      <%= link_to topic.name, topic_path(topic) %> |
+      <%= link_to "Posts", topic_posts_path(topic) %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,13 @@
+<h1>All Posts for "<%= @topic.name %>"</h1>
+
+<%= link_to "New Post", new_topic_post_path(@topic) %>
+
+<ul>
+  <% @posts.each do |post| %>
+    <li>
+      <%= link_to post.title, topic_post_path(@topic, post) %> |
+      <%= link_to "Edit", edit_topic_post_path(@topic, post) %> |
+      <%= link_to "Delete", topic_post_path(@topic, post), method: :delete, data: { confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
