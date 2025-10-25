@@ -1,6 +1,19 @@
 class Post < ApplicationRecord
   belongs_to :topic, optional: true
+  has_many :comments, dependent: :destroy
+  has_many :post_tags, dependent: :destroy
+  has_many :tags, through: :post_tags
 
-    validates :title, presence: true
+  validates :title, presence: true
   validates :body, presence: true
+  
+  def tag_names=(names)
+    self.tags = names.split(",").map(&:strip).reject(&:blank?).map do |name|
+      Tag.find_or_create_by(name: name)
+    end
+  end
+
+  def tag_names
+    tags.map(&:name).join(", ")
+  end
 end

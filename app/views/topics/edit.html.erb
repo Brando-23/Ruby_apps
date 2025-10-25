@@ -1,2 +1,30 @@
-<h1>Topics#edit</h1>
-<p>Find me in app/views/topics/edit.html.erb</p>
+<div class="container mt-5">
+  <h1 class="mb-4 text-center text-primary">Edit Topic</h1>
+
+  <div class="card shadow p-4">
+    <%= form_with(model: @topic, local: true) do |f| %>
+
+      <% if @topic.errors.any? %>
+        <div class="alert alert-danger">
+          <h5><%= pluralize(@topic.errors.count, "error") %> prevented this topic from being saved:</h5>
+          <ul class="mb-0">
+            <% @topic.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :name, class: "form-label fw-bold" %>
+        <%= f.text_field :name, class: "form-control", placeholder: "Enter topic name" %>
+      </div>
+
+      <div class="d-flex justify-content-between">
+        <%= link_to "Back to Topics", topics_path, class: "btn btn-secondary" %>
+        <%= f.submit "Update Topic", class: "btn btn-success" %>
+      </div>
+
+    <% end %>
+  </div>
+</div>

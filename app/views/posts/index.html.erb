@@ -1,13 +1,37 @@
-<h1>All Posts for "<%= @topic.name %>"</h1>
+<div class="container mt-4">
+  <h1 class="mb-4 text-center text-primary">
+    <%= @topic ? "Posts in #{@topic.name}" : "All Posts" %>
+  </h1>
 
-<%= link_to "New Post", new_topic_post_path(@topic) %>
+  <div class="mb-3 text-end">
+    <%= link_to "New Post", @topic ? new_topic_post_path(@topic) : new_post_path, class: "btn btn-success" %>
+  </div>
 
-<ul>
   <% @posts.each do |post| %>
-    <li>
-      <%= link_to post.title, topic_post_path(@topic, post) %> |
-      <%= link_to "Edit", edit_topic_post_path(@topic, post) %> |
-      <%= link_to "Delete", topic_post_path(@topic, post), method: :delete, data: { confirm: "Are you sure?" } %>
-    </li>
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">
+          <%= link_to post.title, @topic ? topic_post_path(@topic, post) : post_path(post), class: "text-decoration-none text-dark" %>
+        </h4>
+        <p class="card-text"><%= truncate(post.body, length: 200) %></p>
+
+        <% if post.tags.any? %>
+          <p>
+            <% post.tags.each do |t| %>
+              <%= link_to t.name, tag_path(t), class: "badge bg-primary me-1" %>
+            <% end %>
+          </p>
+        <% end %>
+
+        <div class="mt-2">
+          <%= link_to "Edit", edit_topic_post_path(@topic, post), class: "btn btn-sm btn-warning me-2" %>
+          <%= button_to "Delete", topic_post_path(@topic, post), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger mt-2" %>
+        </div>
+      </div>
+    </div>
   <% end %>
-</ul>
+
+  <div class="mt-3">
+    <%= link_to "Back to Topics", topics_path, class: "btn btn-secondary" %>
+  </div>
+</div>

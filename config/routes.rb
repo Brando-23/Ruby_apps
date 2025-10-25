@@ -1,15 +1,13 @@
 Rails.application.routes.draw do
-  # get 'topics/index'
-  # get 'topics/show'
-  # get 'topics/new'
-  # get 'topics/edit'
+
+  root "topics#index"
   resources :topics do
     resources :posts
   end
+  resources :posts, only: [:index, :new, :create, :show, :edit, :update, :destroy] do 
+    resources :comments, only: [:create, :destroy]
+  end
+  resources :tags, only: [:index, :show, :new, :create, :edit, :update, :destroy]
 
-  # get 'posts/index'
-  # get 'posts/show'
-  # get 'posts/new'
-  # get 'posts/edit'
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  
 end
