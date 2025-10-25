@@ -3,59 +3,70 @@ require 'rails_helper'
 RSpec.describe PostsController, type: :controller do
   let!(:topic) { Topic.create!(name: "Rails") }
   let!(:post_record) { topic.posts.create!(title: "Hello", body: "World") }
+  let!(:post_without_topic) { Post.create!(title: "No Topic", body: "Body") }
 
   describe "GET #index" do
-    it "returns http success" do
-      get :index, params: { topic_id: topic.id }
-      expect(response).to have_http_status(:success)
+    context "with topic" do
+      it "returns http success" do
+        get :index, params: { topic_id: topic.id }
+        expect(response).to have_http_status(:success)
+      end
+
+      it "assigns @posts of topic" do
+        get :index, params: { topic_id: topic.id }
+        expect(assigns(:posts)).to eq([post_record])
+      end
     end
 
-    it "assigns @posts" do
-      get :index, params: { topic_id: topic.id }
-      expect(assigns(:posts)).to eq([post_record])
+    context "without topic" do
+      it "returns all posts" do
+        get :index
+        expect(assigns(:posts)).to include(post_record, post_without_topic)
+      end
     end
   end
 
   describe "GET #show" do
     it "returns http success" do
-      get :show, params: { topic_id: topic.id, id: post_record.id }
+      get :show, params: { id: post_record.id }
       expect(response).to have_http_status(:success)
     end
 
-    it "assigns the requested post to @post" do
-      get :show, params: { topic_id: topic.id, id: post_record.id }
+    it "assigns the requested post and topic" do
+      get :show, params: { id: post_record.id }
       expect(assigns(:post)).to eq(post_record)
+      expect(assigns(:topic)).to eq(topic)
+      expect(assigns(:comments)).to eq([])
+      expect(assigns(:new_comment)).to be_a_new(Comment)
     end
   end
 
   describe "GET #new" do
-    it "returns http success" do
-      get :new, params: { topic_id: topic.id }
-      expect(response).to have_http_status(:success)
-    end
-
-    it "builds a new post" do
+    it "builds a new post for a topic" do
       get :new, params: { topic_id: topic.id }
       expect(assigns(:post)).to be_a_new(Post)
+      expect(assigns(:post).topic).to eq(topic)
     end
   end
 
   describe "GET #edit" do
-    it "returns http success" do
-      get :edit, params: { topic_id: topic.id, id: post_record.id }
-      expect(response).to have_http_status(:success)
+    it "assigns @post and @topic" do
+      get :edit, params: { id: post_record.id }
+      expect(assigns(:post)).to eq(post_record)
+      expect(assigns(:topic)).to eq(topic)
     end
   end
 
   describe "POST #create" do
-    context "with valid attributes" do
-      it "creates a new post" do
+    context "with valid attributes and topic" do
+      it "creates a new post and assigns tags" do
         expect {
-          post :create, params: { topic_id: topic.id, post: { title: "New Post", body: "Body" } }
+          post :create, params: { topic_id: topic.id, post: { title: "New Post", body: "Body", tag_names: "Ruby,Rails" } }
         }.to change(Post, :count).by(1)
+        expect(Post.last.tags.map(&:name)).to include("Ruby", "Rails")
       end
 
-      it "redirects to the post show page" do
+      it "redirects to post show page" do
         post :create, params: { topic_id: topic.id, post: { title: "New Post", body: "Body" } }
         expect(response).to redirect_to(topic_post_path(topic, Post.last))
       end
@@ -77,27 +88,28 @@ RSpec.describe PostsController, type: :controller do
 
   describe "PATCH #update" do
     context "with valid attributes" do
-      it "updates the post" do
-        patch :update, params: { topic_id: topic.id, id: post_record.id, post: { title: "Updated" } }
+      it "updates the post and tags" do
+        patch :update, params: { id: post_record.id, post: { title: "Updated", tag_names: "Rails" } }
         post_record.reload
         expect(post_record.title).to eq("Updated")
+        expect(post_record.tags.map(&:name)).to include("Rails")
       end
 
       it "redirects to the post" do
-        patch :update, params: { topic_id: topic.id, id: post_record.id, post: { title: "Updated" } }
+        patch :update, params: { id: post_record.id, post: { title: "Updated" } }
         expect(response).to redirect_to(topic_post_path(topic, post_record))
       end
     end
 
     context "with invalid attributes" do
       it "does not update the post" do
-        patch :update, params: { topic_id: topic.id, id: post_record.id, post: { title: "" } }
+        patch :update, params: { id: post_record.id, post: { title: "" } }
         post_record.reload
         expect(post_record.title).to eq("Hello")
       end
 
       it "renders the edit template" do
-        patch :update, params: { topic_id: topic.id, id: post_record.id, post: { title: "" } }
+        patch :update, params: { id: post_record.id, post: { title: "" } }
         expect(response).to render_template(:edit)
       end
     end
@@ -106,13 +118,18 @@ RSpec.describe PostsController, type: :controller do
   describe "DELETE #destroy" do
     it "deletes the post" do
       expect {
-        delete :destroy, params: { topic_id: topic.id, id: post_record.id }
+        delete :destroy, params: { id: post_record.id }
       }.to change(Post, :count).by(-1)
     end
 
-    it "redirects to posts index" do
-      delete :destroy, params: { topic_id: topic.id, id: post_record.id }
+    it "redirects to topic posts index when topic present" do
+      delete :destroy, params: { id: post_record.id }
       expect(response).to redirect_to(topic_posts_path(topic))
+    end
+
+    it "redirects to posts_path when topic absent" do
+      delete :destroy, params: { id: post_without_topic.id }
+      expect(response).to redirect_to(posts_path)
     end
   end
 end
