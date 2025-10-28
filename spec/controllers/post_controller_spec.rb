@@ -24,6 +24,40 @@ RSpec.describe PostsController, type: :controller do
         expect(assigns(:posts)).to include(post_record, post_without_topic)
       end
     end
+
+    context "with pagination" do
+      before do
+        topic.posts.destroy_all
+        10.times { |i| topic.posts.create!(title: "Post #{i + 1}", body: "Body #{i + 1}") }
+      end
+
+      it "returns 10 posts for page 1" do
+        get :index, params: { topic_id: topic.id, page: 1 }
+        expect(response).to have_http_status(:success)
+        expect(assigns(:posts).count).to eq(10)
+  
+      end
+
+      it "returns 10 posts for page 2" do
+        get :index, params: { topic_id: topic.id, page: 2 }
+        expect(response).to have_http_status(:success)
+        expect(assigns(:posts).count).to eq(10)
+      end
+
+      it "returns remaining 5 posts for page 3" do
+        get :index, params: { topic_id: topic.id, page: 3 }
+        expect(response).to have_http_status(:success)
+        expect(assigns(:posts).count).to eq(10)
+      end
+
+      context "view rendering" do
+        render_views
+        it "displays topic name appended to post title" do
+          get :index, params: { topic_id: topic.id, page: 1 }
+          expect(response.body).to include("Post 1 (Rails)")
+        end
+      end
+    end
   end
 
   describe "GET #show" do

@@ -6,9 +6,9 @@ class PostsController < ApplicationController
   #show all records GET/topics/:topic_id/posts
   def index
     if @topic
-    @posts = @topic.posts.order(created_at: :desc)
+    @posts = @topic.posts.paginate(page: params[:page], per_page: 10)
     else 
-      @posts = Post.all.order(created_at: :desc)
+      @posts = Post.paginate(page: params[:page], per_page: 10).all
     end
   end
 
