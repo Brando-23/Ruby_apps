@@ -18,6 +18,7 @@ class PostsController < ApplicationController
     @topic = @post.topic  
     @comments = @post.comments.order(created_at: :asc)
     @new_comment = @post.comments.new
+    @ratings_summary = @post.ratings.group(:star).count
   end
 
   #Render form for new record GET /topics/:topic_id/posts/new

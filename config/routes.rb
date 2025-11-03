@@ -9,5 +9,7 @@ Rails.application.routes.draw do
   end
   resources :tags, only: [:index, :show, :new, :create, :edit, :update, :destroy]
 
-  
+  resources :posts do 
+    resources :ratings, only: [:create]
+  end
 end
