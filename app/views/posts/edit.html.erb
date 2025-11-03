@@ -24,6 +24,11 @@
         <%= f.label :body, class: "form-label fw-bold" %>
         <%= f.text_area :body, class: "form-control", rows: 5, placeholder: "Write your post content here..." %>
       </div>
+      <div class="mb-3">
+        <%= f.label :image, class: "form-label fw-bold" %>
+        <%= f.file_field :image, class: "form-control", value: @post.image %>
+      </div>
+
 
       <div class="d-flex justify-content-between">
         <%= link_to "Back", @topic.present? ? topic_posts_path(@topic) : posts_path, class: "btn btn-secondary" %>

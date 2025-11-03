@@ -81,6 +81,6 @@ end
   end
 
   def post_params
-    params.require(:post).permit(:title, :body, :tag_names)
+    params.require(:post).permit(:title, :body, :tag_names, :image)
   end
 end

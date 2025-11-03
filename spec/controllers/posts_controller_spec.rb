@@ -1,10 +1,10 @@
 require 'rails_helper'
-
+include ActionDispatch::TestProcess::FixtureFile
 RSpec.describe PostsController, type: :controller do
   let!(:topic) { Topic.create!(name: "Rails") }
   let!(:post_record) { topic.posts.create!(title: "Hello", body: "World") }
   let!(:post_without_topic) { Post.create!(title: "No Topic", body: "Body") }
-
+  let(:image) { fixture_file_upload(Rails.root.join("spec/fixtures/files/Screenshot 2025-04-25 153740.png"), 'image/png') }
   describe "GET #index" do
     context "with topic" do
       it "returns http success" do
@@ -61,6 +61,14 @@ RSpec.describe PostsController, type: :controller do
   end
 
   describe "GET #show" do
+    render_views
+    before do 
+        post_record.image.attach(image)
+    end
+    it "renders the attached image in response body" do
+        get :show, params: { id: post_record.id }
+        expect(response.body).to include("img")
+    end
     it "returns http success" do
       get :show, params: { id: post_record.id }
       expect(response).to have_http_status(:success)
@@ -98,6 +106,21 @@ RSpec.describe PostsController, type: :controller do
           post :create, params: { topic_id: topic.id, post: { title: "New Post", body: "Body", tag_names: "Ruby,Rails" } }
         }.to change(Post, :count).by(1)
         expect(Post.last.tags.map(&:name)).to include("Ruby", "Rails")
+      end
+
+      it "upload an image in a post" do 
+        image=fixture_file_upload(Rails.root.join("spec/fixtures/files/Screenshot 2025-04-25 153740.png"), 'image not uploaded')
+        expect{
+          post :create,params: {
+            topic_id: topic.id, post:{
+              title: "post with image",body: "post body image", image: image
+            }
+          }
+        }.to change(Post,:count).by(1)
+
+        created_post=Post.last
+
+        expect(created_post.image).to be_attached
       end
 
       it "redirects to post show page" do
@@ -166,4 +189,5 @@ RSpec.describe PostsController, type: :controller do
       expect(response).to redirect_to(posts_path)
     end
   end
+
 end
