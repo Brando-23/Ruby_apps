@@ -1,6 +1,16 @@
 require 'rails_helper'
 include ActionDispatch::TestProcess::FixtureFile
+
+
 RSpec.describe PostsController, type: :controller do
+ include Devise::Test::ControllerHelpers
+
+let(:user) { User.create!(email: "test@example.com", password: "password") }
+
+before do
+  sign_in user
+end
+
   let!(:topic) { Topic.create!(name: "Rails") }
   let!(:post_record) { topic.posts.create!(title: "Hello", body: "World") }
   let!(:post_without_topic) { Post.create!(title: "No Topic", body: "Body") }
@@ -189,5 +199,21 @@ RSpec.describe PostsController, type: :controller do
       expect(response).to redirect_to(posts_path)
     end
   end
+
+  # describe "authentication" do
+  # let(:user) { User.create!(email: "test@example.com", password: "password") }
+
+  # it "redirects unauthenticated user to login" do
+  #   get :index
+  #   expect(response).to redirect_to(new_user_session_path)
+  # end
+
+  # it "allows authenticated user to access posts" do
+  #   sign_in user
+  #   get :index
+  #   expect(response).to have_http_status(:success)
+  # end
+# end
+
 
 end

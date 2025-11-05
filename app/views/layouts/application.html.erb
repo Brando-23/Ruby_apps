@@ -25,7 +25,7 @@
           <%= link_to "Profile", edit_user_registration_path, class: "nav-link" %>
         </li>
         <li class="nav-item">
-          <%= link_to "Logout", destroy_user_session_path, method: :delete, class: "nav-link text-danger" %>
+          <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "nav-link text-danger" %>
         </li>
       <% else %>
         <li class="nav-item">
