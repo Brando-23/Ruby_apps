@@ -25,10 +25,12 @@
           Image not uploaded 🧾
         </p>
       <% end %>
-
+      <h2>Posted by:<%= @post.user&.email|| "unkownuser" %></h2>
       <!-- Action Buttons -->
       <div class="d-flex justify-content-center mt-4">
+      <% if can? :edit, @post%>
         <%= link_to "✏️ Edit", edit_topic_post_path(@topic, @post), class: "btn btn-warning me-3 px-4" %>
+      <%end%>
         <%= link_to "⬅️ Back", topic_posts_path(@topic), class: "btn btn-secondary px-4" %>
       </div>
     </div>

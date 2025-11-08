@@ -8,6 +8,8 @@ class Post < ApplicationRecord
 
   validates :title, presence: true
   validates :body, presence: true
+
+  belongs_to :user
   
   def tag_names=(names)
     self.tags = names.split(",").map(&:strip).reject(&:blank?).map do |name|

@@ -1,5 +1,5 @@
 class PostsController < ApplicationController
-
+  load_and_authorize_resource
   before_action :set_topic,only: [:index, :new, :create]
   before_action :set_post, only: [:show, :edit, :update, :destroy]
 
@@ -35,6 +35,7 @@ class PostsController < ApplicationController
   #process form submission POST /topics/:topic_id/posts
   def create
   @post = @topic ? @topic.posts.build(post_params.except(:tag_names)) : Post.new(post_params.except(:tag_names))
+  @post.user=current_user
 
   if @post.save
     @post.update(tag_names: post_params[:tag_names]) if post_params[:tag_names].present?
