@@ -40,87 +40,17 @@
 
   <!-- Comments Section -->
   <section id="comments" class="mt-5">
-    <h3 class="mb-3 text-primary">Comments (<%= @comments.count %>)</h3>
-
-    <% @comments.each do |c| %>
-      <div class="card mb-2 border-0 shadow-sm">
-        <div class="card-body">
-          <p class="mb-1 fw-bold text-dark"><%= c.author %> says:</p>
-          <p class="card-text"><%= simple_format(h(c.body)) %></p>
-          <small class="text-muted"><%= l(c.created_at, format: :short) %></small>
-        </div>
-      </div>
-    <% end %>
-
-    <!-- Add New Comment Form -->
-    <div class="card mt-4 shadow-sm border-0">
-      <div class="card-body">
-        <h4 class="mb-3 text-primary">Add a Comment</h4>
-        <%= form_with(model: [@post, @new_comment], local: true) do |f| %>
-          <div class="mb-3">
-            <%= f.label :author, class: "form-label fw-bold" %>
-            <%= f.text_field :author, class: "form-control", placeholder: "Your name" %>
-          </div>
-          <div class="mb-3">
-            <%= f.label :body, class: "form-label fw-bold" %>
-            <%= f.text_area :body, class: "form-control", rows: 4, placeholder: "Write your comment..." %>
-          </div>
-          <div class="d-flex justify-content-end">
-            <%= f.submit "Post Comment", class: "btn btn-primary" %>
-          </div>
-        <% end %>
-      </div>
-    </div>
+    <!-- show comment -->
+    <%= render "comments/show"%>
+    <!-- Add Comment form -->
+    <%= render "comments/form" %>
   </section>
 
   <!-- Ratings Section -->
   <section id="ratings" class="mt-5">
-    <div class="card shadow-sm border-0">
-      <div class="card-body">
-        <h3 class="text-primary mb-3">Existing Ratings</h3>
-
-<% if @ratings_summary.present? %>
-  <ul class="list-group list-group-flush">
-    <% 5.downto(1) do |star| %>
-      <% count = @ratings_summary[star] || 0 %>
-      <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span>
-          <% star.times do %>
-            <i class="bi bi-star-fill text-warning"></i>
-          <% end %>
-          <%= "#{star}-Star" %>
-        </span>
-        <span class="badge bg-success rounded-pill">
-          <%= pluralize(count, 'rating') %>
-        </span>
-      </li>
-    <% end %>
-  </ul>
-<% else %>
-  <p class="text-muted">No ratings yet.</p>
-<% end %>
-
-      </div>
-    </div>
-
+    <!-- show rating -->
+    <%= render "ratings/show"%>
     <!-- Add Rating Form -->
-    <div class="card mt-4 shadow-sm border-0">
-      <div class="card-body">
-        <h3 class="text-primary mb-3">Rate This Post</h3>
-        <%= form_with(model: [@post, Rating.new], local: true, class: "rating-form") do |form| %>
-          <div class="mb-3">
-            <div class="form-check form-check-inline">
-              <% (1..5).each do |star| %>
-                <div class="form-check">
-                  <%= form.radio_button :star, star, class: "form-check-input", id: "rating_star_#{star}" %>
-                  <%= form.label "rating_star_#{star}", "#{star} Star", class: "form-check-label" %>
-                </div>
-              <% end %>
-            </div>
-          </div>
-          <%= form.submit "Submit Rating", class: "btn btn-success" %>
-        <% end %>
-      </div>
-    </div>
+    <%= render "ratings/form"%>
   </section>
 </div>

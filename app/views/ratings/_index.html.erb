@@ -1,0 +1,6 @@
+<%if post.ratings.any?%>
+    <% avg_rating= post.ratings.average(:star).to_f.round(1)%>
+    <p>Ratings ⭐<%=avg_rating%>/5</p>
+<%else%>
+    <p>Ratings ⭐0/5</p>
+<%end%>

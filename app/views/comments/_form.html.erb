@@ -1,0 +1,18 @@
+<div class="card mt-4 shadow-sm border-0">
+      <div class="card-body">
+        <h4 class="mb-3 text-primary">Add a Comment</h4>
+        <%= form_with(model: [@post, @new_comment], local: true) do |f| %>
+          <div class="mb-3">
+            <%= f.label :author, class: "form-label fw-bold" %>
+            <%= f.text_field :author, class: "form-control", placeholder: "Your name" %>
+          </div>
+          <div class="mb-3">
+            <%= f.label :body, class: "form-label fw-bold" %>
+            <%= f.text_area :body, class: "form-control", rows: 4, placeholder: "Write your comment..." %>
+          </div>
+          <div class="d-flex justify-content-end">
+            <%= f.submit "Post Comment", class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>

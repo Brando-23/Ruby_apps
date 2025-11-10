@@ -1,0 +1,6 @@
+<%if post.comments.any?%>
+    <%total= post.comments.count%>
+    <p><%=total%> comments</p>
+<%else%>
+    <p>No comments</p>
+<%end%>

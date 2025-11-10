@@ -1,0 +1,11 @@
+<h3 class="mb-3 text-primary">Comments (<%= @comments.count %>)</h3>
+
+    <% @comments.each do |c| %>
+      <div class="card mb-2 border-0 shadow-sm">
+        <div class="card-body">
+          <p class="mb-1 fw-bold text-dark"><%= c.author %> says:</p>
+          <p class="card-text"><%= simple_format(h(c.body)) %></p>
+          <small class="text-muted"><%= l(c.created_at, format: :short) %></small>
+        </div>
+      </div>
+    <% end %>
