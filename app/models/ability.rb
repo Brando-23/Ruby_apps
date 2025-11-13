@@ -8,10 +8,12 @@ class Ability
 
     can :manage, Post, user_id: user.id
 
-    can :manage, Comment, user_id=user.id 
+    can :manage, Comment, user_id: user.id 
 
     can :read,Post
     can :read,Comment
+
+     can :mark_as_read, Post
     
   end
 end

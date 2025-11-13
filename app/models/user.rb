@@ -5,4 +5,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :posts
   has_many :comments
+
+has_many :post_users_read_statuses
+has_many :read_posts, through: :post_users_read_statuses, source: :post
+
 end

@@ -13,4 +13,10 @@ Rails.application.routes.draw do
   resources :posts do 
     resources :ratings, only: [:create]
   end
+
+  resources :posts do 
+    member do 
+      post :mark_as_read
+    end
+  end
 end

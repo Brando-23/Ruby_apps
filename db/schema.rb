@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_11_08_070603) do
+ActiveRecord::Schema.define(version: 2025_11_12_071720) do
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -57,6 +57,17 @@ ActiveRecord::Schema.define(version: 2025_11_08_070603) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["post_id"], name: "index_post_tags_on_post_id"
     t.index ["tag_id"], name: "index_post_tags_on_tag_id"
+  end
+
+  create_table "post_users_read_statuses", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "post_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.boolean "read", default: false
+    t.index ["post_id"], name: "index_post_users_read_statuses_on_post_id"
+    t.index ["user_id", "post_id"], name: "index_post_users_read_statuses_on_user_id_and_post_id", unique: true
+    t.index ["user_id"], name: "index_post_users_read_statuses_on_user_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -107,6 +118,8 @@ ActiveRecord::Schema.define(version: 2025_11_08_070603) do
   add_foreign_key "comments", "posts"
   add_foreign_key "post_tags", "posts"
   add_foreign_key "post_tags", "tags"
+  add_foreign_key "post_users_read_statuses", "posts"
+  add_foreign_key "post_users_read_statuses", "users"
   add_foreign_key "posts", "topics"
   add_foreign_key "ratings", "posts"
 end

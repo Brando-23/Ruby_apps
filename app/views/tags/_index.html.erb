@@ -1,0 +1,7 @@
+<% if post.tags.any? %>
+    <p>
+        <% post.tags.each do |t| %>
+            <%= link_to t.name, tag_path(t), class: "badge bg-primary me-1" %>
+        <% end %>
+    </p>
+<% end %>

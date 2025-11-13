@@ -15,13 +15,14 @@
         </h4>
         <p class="card-text"><%= truncate(post.body, length: 200) %></p>
 
-        <% if post.tags.any? %>
-          <p>
-            <% post.tags.each do |t| %>
-              <%= link_to t.name, tag_path(t), class: "badge bg-primary me-1" %>
-            <% end %>
-          </p>
+        <% if current_user.post_users_read_statuses.exists?(post: post, read: true) %>
+          <span class="badge bg-secondary">Read</span>
+        <% else %>
+          <span class="badge bg-primary">Unread</span>
         <% end %>
+
+        <!--Tags index section-->
+        <%= render "tags/index", post: post%>
 
         <!--Rating index section-->
         <%= render "ratings/index", post: post%>
