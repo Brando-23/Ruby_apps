@@ -11,8 +11,7 @@ class Post < ApplicationRecord
 
   belongs_to :user
   
-has_many :post_users_read_statuses
-has_many :read_by_users, through: :post_users_read_statuses, source: :user
+  has_and_belongs_to_many :read_by_users,class_name:"User", join_table: "post_read_statuses"
 
   def tag_names=(names)
     self.tags = names.split(",").map(&:strip).reject(&:blank?).map do |name|

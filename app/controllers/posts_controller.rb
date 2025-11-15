@@ -72,16 +72,10 @@ def destroy
 end
 
 def mark_as_read
-  @post = Post.find(params[:id])
-  read_status = current_user.post_users_read_statuses.find_or_initialize_by(post: @post)
-  read_status.update(read: true)
-
-  respond_to do |format|
-    format.json { render json: { success: true, message: "Post marked as read" } }
-  end
+  @post= Post.find(params[:id])
+  current_user.read_posts << @post unless current_user.read_posts.include?(@post)
+  render json: {status:"marked as read"}
 end
-
-
 
   private
   

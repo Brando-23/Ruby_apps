@@ -6,7 +6,6 @@ class User < ApplicationRecord
   has_many :posts
   has_many :comments
 
-has_many :post_users_read_statuses
-has_many :read_posts, through: :post_users_read_statuses, source: :post
+  has_and_belongs_to_many :read_posts,class_name:"Post", join_table: "post_read_statuses"
 
 end
