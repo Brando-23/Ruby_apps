@@ -63,13 +63,13 @@ document.addEventListener("DOMContentLoaded", function() {
     headers: {
       "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content,
       "Content-Type": "application/json",
-      "Accept": "application/json"   // 👈 Important line
+      "Accept": "application/json"   
     },
     body: JSON.stringify({})
   })
   .then(response => response.json())
-  .then(data => console.log("✅ Marked as read:", data))
-  .catch(error => console.error("❌ Error:", error));
+  .then(data => console.log("Marked as read:", data))
+  .catch(error => console.error(" Error:", error));
 });
 </script>
 

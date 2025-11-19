@@ -33,35 +33,38 @@ class PostsController < ApplicationController
   end
 
   #process form submission POST /topics/:topic_id/posts
-  def create
+def create
   @post = @topic ? @topic.posts.build(post_params.except(:tag_names)) : Post.new(post_params.except(:tag_names))
   @post.user=current_user
-
-  if @post.save
-    @post.update(tag_names: post_params[:tag_names]) if post_params[:tag_names].present?
-    redirect_to topic_post_path(@topic, @post), notice: 'Post was successfully created.'
-  else
-    render :new, status: :unprocessable_entity
-  end
-  end
+    respond_to do |format|
+      if @post.save
+        @post.update(tag_names: post_params[:tag_names]) if post_params[:tag_names].present?
+        format.js # Renders create.js.erb automatically
+      else
+        format.js # Renders create.js.erb automatically
+      end
+    end
+end
 
 
   #Trigger put request PATCH/PUT /topics/:topic_id/posts/:id
   def update
     @post = Post.find(params[:id])
     @topic = @post.topic
-  if @post.update(post_params.except(:tag_names))
-    @post.update(tag_names: post_params[:tag_names]) if post_params[:tag_names].present?
-    redirect_to topic_post_path(@topic, @post), notice: "Post updated successfully"
-  else
-    render :edit, status: :unprocessable_entity
-  end
+    respond_to do |format|
+      if @post.update(post_params.except(:tag_names))
+        @post.update(tag_names: post_params[:tag_names]) if post_params[:tag_names].present?
+        format.js #render update.js.erb
+      else
+        format.js #render update.js.erb
+      end
+    end
   end
 
 
   #deleting record
 def destroy
-  @topic = @post.topic  # ✅ Add this line
+  @topic = @post.topic  
   @post.destroy
 
   if @topic.present?

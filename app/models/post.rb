@@ -6,7 +6,7 @@ class Post < ApplicationRecord
   has_many :ratings, dependent: :destroy
   has_one_attached :image
 
-  validates :title, presence: true
+  validates :title, presence: true,length:{maximum:20,message:"Title should not excees 20 characters"}
   validates :body, presence: true
 
   belongs_to :user

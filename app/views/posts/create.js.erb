@@ -1,0 +1,9 @@
+<%if @post.errors.any?%>
+    alert("<%= j @post.errors.full_messages.join(", ");%>");
+    document.getElementById("loader").style.display="none";
+<%else%>
+    document.getElementById("postform").reset();
+    alert("Post created successfully!");
+    document.getElementById("loader").style.display="none";
+    window.location.href = "<%= topic_post_path(@topic, @post) %>";
+<%end%>

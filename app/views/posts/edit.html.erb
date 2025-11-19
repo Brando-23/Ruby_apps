@@ -2,39 +2,9 @@
 
 <div class="container mt-4">
   <div class="card shadow p-4">
-    <%= form_with(model: [@topic, @post], local: true, html: { class: "needs-validation" }) do |f| %>
-      
-      <% if @post.errors.any? %>
-        <div class="alert alert-danger">
-          <h5><%= pluralize(@post.errors.count, "error") %> prohibited this post from being saved:</h5>
-          <ul class="mb-0">
-            <% @post.errors.full_messages.each do |msg| %>
-              <li><%= msg %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
-      <div class="mb-3">
-        <%= f.label :title, class: "form-label fw-bold" %>
-        <%= f.text_field :title, class: "form-control", placeholder: "Enter post title" %>
-      </div>
-
-      <div class="mb-3">
-        <%= f.label :body, class: "form-label fw-bold" %>
-        <%= f.text_area :body, class: "form-control", rows: 5, placeholder: "Write your post content here..." %>
-      </div>
-      <div class="mb-3">
-        <%= f.label :image, class: "form-label fw-bold" %>
-        <%= f.file_field :image, class: "form-control", value: @post.image %>
-      </div>
-
-
-      <div class="d-flex justify-content-between">
-        <%= link_to "Back", @topic.present? ? topic_posts_path(@topic) : posts_path, class: "btn btn-secondary" %>
-        <%= f.submit "Update Post", class: "btn btn-primary" %>
-      </div>
-
-    <% end %>
+    <div id="loader" style="display:none; text-align:center;">
+      <img src="https://i.gifer.com/ZZ5H.gif" width="50">
+    </div>
+    <%= render 'form', topic: @topic, post:@post %>
   </div>
 </div>
