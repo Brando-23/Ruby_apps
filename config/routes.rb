@@ -19,4 +19,8 @@ Rails.application.routes.draw do
       post :mark_as_read
     end
   end
+
+  resources :comments do
+    resources :user_comment_ratings, only: [:new, :create, :index]
+  end
 end

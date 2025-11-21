@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_11_15_093308) do
+ActiveRecord::Schema.define(version: 2025_11_21_122025) do
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -111,6 +111,16 @@ ActiveRecord::Schema.define(version: 2025_11_15_093308) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "user_comment_ratings", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "comment_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "rating"
+    t.index ["comment_id"], name: "index_user_comment_ratings_on_comment_id"
+    t.index ["user_id"], name: "index_user_comment_ratings_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -134,4 +144,6 @@ ActiveRecord::Schema.define(version: 2025_11_15_093308) do
   add_foreign_key "post_users_read_statuses", "users"
   add_foreign_key "posts", "topics"
   add_foreign_key "ratings", "posts"
+  add_foreign_key "user_comment_ratings", "comments"
+  add_foreign_key "user_comment_ratings", "users"
 end

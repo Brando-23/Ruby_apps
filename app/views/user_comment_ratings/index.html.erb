@@ -1,0 +1,10 @@
+<h1>View Ratings by users</h1>
+<% @ratings.each do |rating| %>
+  <div class="card mb-2">
+    <div class="card-body">
+      <p class="mb-1 fw-bold text-dark"><%= rating.user.email %></p>
+      <p class="card-text"><%= rating.rating %>⭐</p>
+    </div>
+    </div>
+<% end %>
+<%= link_to 'Back to Comments',post_path(@comment.post), class: "btn btn-secondary mt-3" %>

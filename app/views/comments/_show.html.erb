@@ -6,6 +6,9 @@
           <p class="mb-1 fw-bold text-dark"><%= c.author %> says:</p>
           <p class="card-text"><%= simple_format(h(c.body)) %></p>
           <small class="text-muted"><%= l(c.created_at, format: :short) %></small>
+          <div class="mt-2">
+            <%= link_to 'Rate Comment', new_comment_user_comment_rating_path(c), class: "btn btn-sm btn-outline-primary" %>
+          </div>
         </div>
       </div>
     <% end %>

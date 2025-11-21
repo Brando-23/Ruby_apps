@@ -1,0 +1,16 @@
+<h1>Add UserCommentRatings</h1>
+<%= form_with model:[@comment,@rating] do |form|%>
+    <div class="mb-3">
+            <div class="form-check form-check-inline">
+              <% (1..5).each do |star| %>
+                <div class="form-check">
+                  <%= form.radio_button :rating, star, class: "form-check-input", id: "rating_star_#{star}" %>
+                  <%= form.label "rating_star_#{star}", "#{star} Star", class: "form-check-label" %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+    <div class="mb-3">
+        <%= form.submit "Submit Rating", class: "btn btn-primary" %>
+    </div>
+<% end %>

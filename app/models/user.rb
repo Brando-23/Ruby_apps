@@ -8,4 +8,7 @@ class User < ApplicationRecord
 
   has_and_belongs_to_many :read_posts,class_name:"Post", join_table: "post_read_statuses"
 
+  has_many :user_comment_ratings
+  has_many :rated_comments, through: :user_comment_ratings, source: :comment
+
 end
