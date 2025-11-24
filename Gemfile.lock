@@ -70,6 +70,9 @@ GEM
     bootstrap-will_paginate (1.0.0)
       will_paginate
     builder (3.3.0)
+    bullet (8.1.0)
+      activesupport (>= 3.0.0)
+      uniform_notifier (~> 1.11)
     byebug (12.0.0)
     cancancan (3.6.1)
     capybara (3.40.0)
@@ -231,6 +234,7 @@ GEM
       concurrent-ruby (~> 1.0)
     tzinfo-data (1.2025.2)
       tzinfo (>= 1.0.0)
+    uniform_notifier (1.18.0)
     warden (1.2.9)
       rack (>= 2.0.9)
     web-console (4.2.1)
@@ -263,6 +267,7 @@ PLATFORMS
 DEPENDENCIES
   bootsnap (>= 1.4.4)
   bootstrap-will_paginate (~> 1.0.0)
+  bullet
   byebug
   cancancan
   capybara (>= 3.26)

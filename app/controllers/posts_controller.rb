@@ -6,9 +6,9 @@ class PostsController < ApplicationController
   #show all records GET/topics/:topic_id/posts
   def index
     if @topic
-    @posts = @topic.posts.paginate(page: params[:page], per_page: 10)
+    @posts = @topic.posts.includes(:tags,:comments,:ratings).paginate(page: params[:page], per_page: 10)
     else 
-      @posts = Post.paginate(page: params[:page], per_page: 10).all
+      @posts = Post.includes(:tags,:comments,:ratings).paginate(page: params[:page], per_page: 10).all
     end
   end
 

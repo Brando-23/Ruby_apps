@@ -14,9 +14,9 @@
             <p class="card-text text-muted mb-2">
               Created: <%= topic.created_at.strftime("%b %d, %Y") %>
             </p>
-            <p class="mb-3">
-              Posts: <span class="badge bg-info text-dark"><%= topic.posts.count %></span>
-            </p>
+            <!--<p class="mb-3">
+              Posts: <span class="badge bg-info text-dark"><%#= topic.posts.size %></span>
+            </p>-->
 
             <div class="mt-auto d-flex justify-content-between">
               <%= link_to "Posts", topic_posts_path(topic), class: "btn btn-outline-primary btn-sm" %>
