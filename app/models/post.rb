@@ -13,6 +13,9 @@ class Post < ApplicationRecord
   
   has_and_belongs_to_many :read_by_users,class_name:"User", join_table: "post_read_statuses"
 
+  scope :between_dates, ->(start_date,end_date) { where(created_at:start_date..end_date)}
+  # Ex:- scope :active, -> {where(:active => true)}
+
   def tag_names=(names)
     self.tags = names.split(",").map(&:strip).reject(&:blank?).map do |name|
       Tag.find_or_create_by(name: name)

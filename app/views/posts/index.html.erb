@@ -6,6 +6,13 @@
   <div class="mb-3 text-end">
     <%= link_to "New Post", @topic ? new_topic_post_path(@topic) : new_post_path, class: "btn btn-success" %>
   </div>
+   <div class="mb-3 text-end">
+    <form action="/posts" method="get" >
+    <input type="date" name="start_date" id="from-date" class="form-control w-auto d-inline-block">
+    <input type="date" name="to_date" id="to-date" class="form-control w-auto d-inline-block">
+    <button type="submit" id="filter-date" class="btn btn-primary">Show Details</button>
+    </form>
+  </div>
 
   <% @posts.each do |post| %>
   <%unread= !current_user.read_posts.include?(post)%>
@@ -30,9 +37,9 @@
         <%= render "comments/index",post: post%>
 
         <div class="mt-2">
-          <%= link_to "Show", topic_post_path(@topic, post), class: "btn btn-sm btn-info me-2" %>
+          <%= link_to "Show", (@topic? topic_post_path(@topic, post): post_path(post)), class: "btn btn-sm btn-info me-2" %>
           <%if can? :destroy,post%>
-           <%= button_to "Delete", topic_post_path(@topic, post), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger mt-2" %>
+           <%= button_to "Delete", (@topic? topic_post_path(@topic, post): post_path(post)), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger mt-2" %>
           <%end%> 
         </div>
       </div>
