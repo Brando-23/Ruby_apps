@@ -8,7 +8,9 @@
   </div>
    <div class="mb-3 text-end">
     <form action="/posts" method="get" >
+    <label for="from-date" class="form-label me-2">From:</label>
     <input type="date" name="start_date" id="from-date" class="form-control w-auto d-inline-block">
+    <label for="to-date" class="form-label mx-2">To:</label>
     <input type="date" name="to_date" id="to-date" class="form-control w-auto d-inline-block">
     <button type="submit" id="filter-date" class="btn btn-primary">Show Details</button>
     </form>
