@@ -8,15 +8,15 @@ class PostsController < ApplicationController
     if params[:start_date].present? && params[:to_date].present?
       start_date = Date.parse(params[:start_date])
       end_date = Date.parse(params[:to_date])
-      @posts = Post.between_dates(start_date,end_date).includes(:topic,:tags,:comments,:ratings).paginate(page: params[:page], per_page: 10)
+      @posts = Post.between_dates(start_date,end_date).includes(:topic,:ratings).paginate(page: params[:page], per_page: 10)
       @topic = nil # To avoid confusion in the url path 
       return
     end
     
     if @topic
-    @posts = @topic.posts.includes(:tags,:comments,:ratings).paginate(page: params[:page], per_page: 10)
+    @posts = @topic.posts.includes(:tags,:ratings).paginate(page: params[:page], per_page: 10)
     else 
-      @posts = Post.includes(:tags,:comments,:ratings).paginate(page: params[:page], per_page: 10).all
+      @posts = Post.includes(:tags,:ratings).paginate(page: params[:page], per_page: 10).all
     end
   end
 

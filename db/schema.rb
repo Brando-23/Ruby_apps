@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_11_21_122025) do
+ActiveRecord::Schema.define(version: 2025_11_27_045049) do
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -87,6 +87,8 @@ ActiveRecord::Schema.define(version: 2025_11_21_122025) do
     t.datetime "updated_at", precision: 6, null: false
     t.integer "topic_id"
     t.integer "user_id"
+    t.integer "comments_count", default: 0
+    t.float "rating_average", default: 0.0
     t.index ["topic_id"], name: "index_posts_on_topic_id"
   end
 
