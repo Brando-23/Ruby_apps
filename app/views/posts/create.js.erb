@@ -1,9 +1,25 @@
 <%if @post.errors.any?%>
-    alert("<%= j @post.errors.full_messages.join(", ");%>");
+    showCenterAlert("<%= j @post.errors.full_messages.join(", ");%>");
     document.getElementById("loader").style.display="none";
 <%else%>
     document.getElementById("postform").reset();
-    alert("Post created successfully!");
+    showCenterAlert("Post created successfully!");
     document.getElementById("loader").style.display="none";
-    window.location.href = "<%= topic_post_path(@topic, @post) %>";
 <%end%>
+
+function showCenterAlert(message) {
+  document.getElementById("centerAlertMessage").innerText = message;
+
+  var alertModal = new bootstrap.Modal(document.getElementById("centerAlertModal"));
+  alertModal.show();
+
+  const btn=document.getElementById("alertbtn");
+  btn.addEventListener("click", function()
+  {
+    if(message==="Post created successfully!")
+    {
+        window.location.href = "<%= topic_post_path(@topic,@post) %>";
+    }
+  });
+  
+}

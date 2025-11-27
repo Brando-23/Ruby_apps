@@ -17,7 +17,7 @@
 
   <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="/">MyApp</a>
+    <a class="navbar-brand" href="/">MyApp</a>
   <div class="collapse navbar-collapse">
     <ul class="navbar-nav ms-auto">
       <% if user_signed_in? %>
@@ -42,8 +42,18 @@
 
 
 
-    <%= yield %>
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+  <%= yield %>
+  <p class="notice"><%= notice %></p>
+  <!-- shows alert in bootstrap style -->
+<div class="modal fade" id="centerAlertModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <div class="modal-body">
+        <h5 id="centerAlertMessage" class="mb-3"></h5>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="alertbtn">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
   </body>
 </html>

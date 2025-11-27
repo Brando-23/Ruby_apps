@@ -2,8 +2,8 @@
 
   <!-- Post Content -->
   <div class="container mt-5">
-  <div class="card shadow-lg border-0 rounded-4">
-    <div class="card-body p-4">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-4">
       
       <!-- Post Title -->
       <h1 class="card-title mb-3 text-primary fw-bold text-center">
@@ -25,7 +25,7 @@
           Image not uploaded 🧾
         </p>
       <% end %>
-      <h2>Posted by:<%= @post.user&.email|| "unkownuser" %></h2>
+      <i><strong>Posted by:</strong><%= @post.user&.email|| "unkownuser" %></i>
       <!-- Action Buttons -->
       <div class="d-flex justify-content-center mt-4">
       <% if can? :edit, @post%>

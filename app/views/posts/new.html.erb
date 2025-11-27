@@ -1,10 +1,13 @@
 <div class="container mt-5">
-  <h1 class="mb-4 text-center text-primary">New Post</h1>
+  <h1 class="mb-4 text-center text-primary fw-bold">New Post</h1>
 
-  <div class="card shadow p-4">
-    <div id="loader" style="display:none; text-align:center;">
-      <img src="https://i.gifer.com/ZZ5H.gif" width="50">
+  <div class="card shadow-lg border-0">
+    <div class="card-body p-4">
+      <div id="loader" class="text-center my-3" style="display:none;">
+        <img src="https://i.gifer.com/ZZ5H.gif" width="60" class="img-fluid">
+        <p class="text-secondary mt-2">Loading...</p>
+      </div>
+      <%= render 'form', topic: @topic, post: @post %>
     </div>
-    <%= render 'form', topic: @topic, post:@post %>
   </div>
 </div>
