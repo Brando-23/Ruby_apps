@@ -43,7 +43,11 @@
 
 
   <%= yield %>
-  <p class="notice"><%= notice %></p>
+  <% flash.each do |key,msg|%>
+  <div class="alert alert-success" role="alert">
+    <%=msg%>
+  </div>
+  <% end %>
   <!-- shows alert in bootstrap style -->
 <div class="modal fade" id="centerAlertModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
