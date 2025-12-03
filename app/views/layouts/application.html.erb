@@ -17,47 +17,68 @@
 
   <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="/">MyApp</a>
+  <a class="navbar-brand" href="/">MyApp</a>
   <div class="collapse navbar-collapse">
     <ul class="navbar-nav ms-auto">
       <% if user_signed_in? %>
-        <li class="nav-item">
-          <%= link_to "Profile", edit_user_registration_path, class: "nav-link" %>
+        <li class="nav-item me-2">
+          <%= button_tag "Edit Profile", type: "button", class: "btn btn-primary", data: { bs_toggle: "modal", bs_target: "#editprofile" } %>
         </li>
-        <li class="nav-item">
-          <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "nav-link text-danger" %>
+        <li class="nav-item me-2">
+          <%= button_to "Logout", destroy_user_session_path, method: :delete,class: "btn btn-danger" %>
         </li>
       <% else %>
-        <li class="nav-item">
-          <%= link_to "Login", new_user_session_path, class: "nav-link" %>
+        <li class="nav-item me-2">
+          <%= link_to "Login", new_user_session_path, class: "btn btn-primary" %>
         </li>
-        <li class="nav-item">
-          <%= link_to "Sign Up", new_user_registration_path, class: "nav-link" %>
+        <li class="nav-item me-2">
+          <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary" %>
         </li>
       <% end %>
     </ul>
   </div>
 </nav>
 
-
-
-
   <%= yield %>
   <% flash.each do |key,msg|%>
-  <div class="alert alert-success" role="alert">
-    <%=msg%>
-  </div>
+    <div class="alert alert-success" role="alert">
+      <%=msg%>
+    </div>
   <% end %>
+
   <!-- shows alert in bootstrap style -->
 <div class="modal fade" id="centerAlertModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content text-center p-4">
+
       <div class="modal-body">
         <h5 id="centerAlertMessage" class="mb-3"></h5>
         <button type="button" class="btn btn-primary" data-bs-dismiss="modal" id="alertbtn">OK</button>
       </div>
+
     </div>
   </div>
 </div>
-  </body>
+
+<!--show alert for edit profile-->
+<div class="modal fade" id="editprofile" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Profile</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <% if user_signed_in? %>
+          <%= render "devise/registrations/edit",resource: current_user,resource_name: :user,devise_mapping: Devise.mappings[:user] %>
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
 </html>
