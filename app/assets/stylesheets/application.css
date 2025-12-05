@@ -45,25 +45,3 @@
   border-color: #0d6efd;
 }
 
-/* Active (current) page */
-/* .pagination .current {
-  background-color: #0d6efd;
-  color: white;
-  font-weight: 600;
-  border-color: #0d6efd;
-}
-
-/* Disabled previous/next buttons */
-/* .pagination .disabled {
-  color: #6c757d;
-  background-color: #f8f9fa;
-  border-color: #dee2e6;
-  cursor: not-allowed;
-} */ 
-
-/* Optional subtle shadow */
-/* .pagination a,
-.pagination span,
-.pagination em {
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-} */

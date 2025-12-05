@@ -16,7 +16,7 @@ class User < ApplicationRecord
   private
 
   def send_welcome_msg
-    WelcomeEmailJob.set(wait: 10.seconds).perform_later(self.id)
+    WelcomeEmailJob.perform_later(self.id)
   end
 
 
